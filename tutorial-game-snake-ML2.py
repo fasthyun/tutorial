@@ -42,7 +42,8 @@ class SnakeEnv(SnakeGame):
         # 현재 방향 기준 상대적 방향 (직진, 우회전, 좌회전)    
         rel_dirs = [dirs[self.dir_idx], dirs[(self.dir_idx+1)%4], dirs[(self.dir_idx+3)%4]] 
         
-        # 1. 전방/우측/좌측 충돌 여부, 미리 예측 하는 건뎅....
+        # 1. 전방/우측/좌측 충돌 여부,
+        #  ddd 미리 예측 하는 건뎅....
         danger = [self.is_collision([head[0]+d[0], head[1]+d[1]]) for d in rel_dirs]
                 
         direction = [1 if i == self.dir_idx else 0 for i in range(4)] # 2. 현재 방향 (One-hot)
@@ -103,8 +104,10 @@ class DQN(nn.Module):
     def __init__(self, state_size, action_size):
         super().__init__()
         self.net = nn.Sequential(
-            nn.Linear(state_size, 256), nn.ReLU(),
-            nn.Linear(256, 256), nn.ReLU(), # very important !
+            nn.Linear(state_size, 256), 
+            nn.ReLU(),
+            nn.Linear(256, 256), 
+            nn.ReLU(), # very important !
             nn.Linear(256, action_size)
         )
     def forward(self, x):
